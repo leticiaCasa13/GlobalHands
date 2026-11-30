@@ -5,7 +5,9 @@ import com.globalhands.gb.dto.UserRequestDTO;
 import com.globalhands.gb.dto.UserResponseDTO;
 import com.globalhands.gb.entity.User;
 import com.globalhands.gb.repository.UserRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -15,16 +17,16 @@ public class UserService {
 
     private final UserRepository userRepository;
 
-    public UserService(UserRepository userRepository){
+    public UserService(UserRepository userRepository) {
 
         this.userRepository = userRepository;
     }
 
-    public List<UserDto> getAllUsers(){
+    public List<UserDto> getAllUsers() {
 
         List<User> users = userRepository.findAll();
         List<UserDto> userDto = users.stream()
-                .map(user -> new UserDto(user.getId(), user.getFirstName(), user.getLastName(), user.getEmail()))
+                .map(user -> new UserDto(user.getFirstName(), user.getLastName(), user.getEmail(), user.getPassword()))
                 .toList();
         return userDto;
     }
@@ -32,28 +34,46 @@ public class UserService {
 
     public UserDto getUserById(Integer id) {
         User user = userRepository.findById(id).orElseThrow();
-        UserDto userDto= new UserDto(
-                user.getId(),
+        UserDto userDto = new UserDto(
                 user.getFirstName(),
                 user.getLastName(),
-                user.getEmail()
+                user.getEmail(),
+                user.getPassword()
         );
         return userDto;
     }
+
+
     //crear un usuario
 
-        public UserResponseDTO createUser(UserRequestDTO request){
-         User user = new User();
-         user.setFirstName(request.firstName());
-         user.setLastName(request.lastName());
-         user.setEmail(request.email());
+
+    public UserDto addUser(UserRequestDTO userRequestDto) {
+
+        User user = new User();
+        user.setFirstName(userRequestDto.firstName());
+        user.setLastName(userRequestDto.lastName());
+        user.setEmail(userRequestDto.email());
+        user.setPassword(userRequestDto.password());   //añadí campo password
+
+        user = userRepository.save(user);
 
 
-
+        return new UserDto(user.getFirstName(), user.getLastName(), user.getEmail(), user.getPassword());  //devuelve un UserDto
     }
 
-
 }
+
+
+
+
+
+
+
+/*
+
+
+*/
+
 /*
 Importante: he utilizado getFirstName() y getLastName() como en tu práctica.
 
