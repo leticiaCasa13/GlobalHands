@@ -2,7 +2,6 @@ package com.globalhands.gb.service;
 
 import com.globalhands.gb.dto.UserDto;
 import com.globalhands.gb.dto.UserRequestDTO;
-import com.globalhands.gb.dto.UserResponseDTO;
 import com.globalhands.gb.entity.User;
 import com.globalhands.gb.repository.UserRepository;
 import org.springframework.http.HttpStatus;
@@ -59,6 +58,17 @@ public class UserService {
 
 
         return new UserDto(user.getFirstName(), user.getLastName(), user.getEmail(), user.getPassword());  //devuelve un UserDto
+    }
+
+
+    public UserDto updateUser(Integer id, UserDto userDto) {
+        User user = userRepository.findById(id).orElseThrow(
+                () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Customer not found with id " + id)
+        );
+        user.setFirstName(userDto.firstName());
+        user.setLastName(userDto.lastName());
+        user = userRepository.save(user);
+        return new UserDto(user.getFirstName(), user.getLastName(), user.getEmail(), user.getPassword());
     }
 
 }
