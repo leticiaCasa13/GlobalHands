@@ -1,6 +1,5 @@
 package com.globalhands.gb.service;
 
-import com.globalhands.gb.dto.UserDto;
 import com.globalhands.gb.dto.UserRequestDTO;
 import com.globalhands.gb.entity.User;
 import com.globalhands.gb.repository.UserRepository;
@@ -21,19 +20,19 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    public List<UserDto> getAllUsers() {
+    public List<UserRequestDTO> getAllUsers() {
 
         List<User> users = userRepository.findAll();
-        List<UserDto> userDto = users.stream()
-                .map(user -> new UserDto(user.getFirstName(), user.getLastName(), user.getEmail(), user.getPassword()))
+        List<UserRequestDTO> userDto = users.stream()
+                .map(user -> new UserRequestDTO(user.getFirstName(), user.getLastName(), user.getEmail(), user.getPassword()))
                 .toList();
         return userDto;
     }
 
 
-    public UserDto getUserById(Integer id) {
+    public UserRequestDTO getUserById(Integer id) {
         User user = userRepository.findById(id).orElseThrow();
-        UserDto userDto = new UserDto(
+        UserRequestDTO userDto = new UserRequestDTO(
                 user.getFirstName(),
                 user.getLastName(),
                 user.getEmail(),
@@ -46,7 +45,7 @@ public class UserService {
     //crear un usuario
 
 
-    public UserDto addUser(UserRequestDTO userRequestDto) {
+    public UserRequestDTO addUser(UserRequestDTO userRequestDto) {
 
         User user = new User();
         user.setFirstName(userRequestDto.firstName());
@@ -57,20 +56,25 @@ public class UserService {
         user = userRepository.save(user);
 
 
-        return new UserDto(user.getFirstName(), user.getLastName(), user.getEmail(), user.getPassword());  //devuelve un UserDto
+        return new UserRequestDTO(user.getFirstName(), user.getLastName(), user.getEmail(), user.getPassword());  //devuelve un UserDto
     }
 
 
-    public UserDto updateUser(Integer id, UserDto userDto) {
+    public UserRequestDTO updateUser(Integer id, UserRequestDTO userRequestDto) {
         User user = userRepository.findById(id).orElseThrow(
                 () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Customer not found with id " + id)
         );
-        user.setFirstName(userDto.firstName());
-        user.setLastName(userDto.lastName());
+        user.setFirstName(userRequestDto.firstName());
+        user.setLastName(userRequestDto.lastName());
         user = userRepository.save(user);
-        return new UserDto(user.getFirstName(), user.getLastName(), user.getEmail(), user.getPassword());
+        return new UserRequestDTO(user.getFirstName(), user.getLastName(), user.getEmail(), user.getPassword());
     }
 
+
+    public void deleteUser(Integer id) {
+
+         userRepository.deleteById(id);
+    }
 }
 
 

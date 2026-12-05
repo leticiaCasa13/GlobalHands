@@ -1,0 +1,53 @@
+### GET request to example server
+GET https://examples.http-client.intellij.net/get
+    ?generated-in=IntelliJ IDEA
+
+
+### GET by LastName
+GET http://localhost:8080/users?apellido=Choque
+
+### GET by Id
+GET http://localhost:8080/users/2
+
+### POST users
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "firstName" : "Leti",
+  "lastName" : "González",
+  "email": "leti@email.com",
+  "password": "Pepito2"
+
+}
+
+### POST users
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "firstName" : "Joan",
+  "lastName"  : "Garcia",
+  "email" : "joan@email.com",
+  "password": "Pedra"
+
+
+}
+
+
+
+
+
+### PUT
+PUT http://localhost:8080/users/5
+Content-Type: application/json
+
+{
+  "firstName": "Emma",
+  "lastName": "Choque",
+  "email": "emma@emma.com",
+  "password": "lunes"
+}
+
+### DELETE
+DELETE http://localhost:8080/users/1
