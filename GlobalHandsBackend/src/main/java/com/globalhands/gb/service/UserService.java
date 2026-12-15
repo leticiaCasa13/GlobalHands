@@ -1,6 +1,7 @@
 package com.globalhands.gb.service;
 
 import com.globalhands.gb.dto.UserRequestDTO;
+import com.globalhands.gb.dto.UserResponseDTO;
 import com.globalhands.gb.entity.User;
 import com.globalhands.gb.repository.UserRepository;
 import org.springframework.http.HttpStatus;
@@ -20,14 +21,44 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    public List<UserRequestDTO> getAllUsers() {
+    public List<UserResponseDTO> getAllUsers() {
 
         List<User> users = userRepository.findAll();
-        List<UserRequestDTO> userDto = users.stream()
-                .map(user -> new UserRequestDTO(user.getFirstName(), user.getLastName(), user.getEmail(), user.getPassword()))
+        List<UserResponseDTO> userDto = users.stream()
+                .map(user -> new UserResponseDTO(user.getId(), user.getFirstName(), user.getLastName(),user.getEmail()
+
+                ))
+
                 .toList();
+
         return userDto;
     }
+
+
+    /*
+     package com.globalhands.gb.dto;
+
+     import jakarta.validation.constraints.Email;
+     import jakarta.validation.constraints.NotBlank;
+
+     public record UserRequestDTO(
+
+        @NotBlank(message = "El nombre es obligatorio")
+        String firstName,
+
+        @NotBlank(message = "El apellido es obligatorio")
+        String lastName,
+
+        @NotBlank(message = "El email es obligatorio")
+        @Email(message = "El formato del email no es válido")
+        String email,
+
+        @NotBlank(message = "La contraseña es obligatoria")
+        String password
+
+) {
+}
+     */
 
 
     public UserRequestDTO getUserById(Integer id) {

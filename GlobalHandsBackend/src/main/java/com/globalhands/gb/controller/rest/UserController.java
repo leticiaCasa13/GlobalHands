@@ -1,6 +1,7 @@
 package com.globalhands.gb.controller.rest;
 
 import com.globalhands.gb.dto.UserRequestDTO;
+import com.globalhands.gb.dto.UserResponseDTO;
 import com.globalhands.gb.service.UserService;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,7 +26,7 @@ public class UserController {
 
     // Obtener todos los usuarios
     @GetMapping
-    public List<UserRequestDTO> getAllUsers() {
+    public List<UserResponseDTO> getAllUsers() {
         return userService.getAllUsers();
     }  //Atiende peticiones HTTP GET.
 
